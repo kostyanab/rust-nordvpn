@@ -1,4 +1,6 @@
 use serde::Deserialize;
+use std::time::Instant;
+use std::collections::HashMap;
 
 pub type CountryId = Vec<CountryIdElement>;
 
@@ -55,12 +57,17 @@ async fn countrylistsp(did: &i32) -> Vec<CountryListElement> {
 
 fn main() {
     let lsdat = countryname();
-    let mut idv: Vec<i32> = vec![];
-    //let hostid = countrylistsp(&lsdat[0].id);    
+    let mut listhost = HashMap::new();
+    let start = Instant::now();
     for id in &lsdat{
-	//let hostid = &countrylistsp(&id.id);
-        //println!("{:?}", hostid);
-	idv.push(id.id);
+        for hostname in countrylistsp(&id.id) {
+	    listhost.insert(
+		&id.name,
+		hostname.hostname.to_owned());	
+	    println!("{:?} {:?}",&id.id,hostname.hostname);
+	}
     }
-    println!("{:?}", idv);
+    let duration = start.elapsed();
+    println!("Time elapsed in expensive_function() is: {:?}", duration);
+    println!("{:?}",listhost);
 }
