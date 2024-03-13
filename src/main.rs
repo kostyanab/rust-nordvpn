@@ -1,6 +1,7 @@
 use serde::Deserialize;
 use std::time::Instant;
 use std::collections::HashMap;
+use std::fs::{File,OpenOptions};
 
 pub type CountryId = Vec<CountryIdElement>;
 
@@ -59,6 +60,8 @@ fn main() {
     let lsdat = countryname();
     let mut listhost = HashMap::new();
     let start = Instant::now();
+    let f = File::create("hostlist.json").expect("Unable to create file");
+    let _file = OpenOptions::new().write(true).truncate(true).open("hostlist.json");
     for id in &lsdat{
         for hostname in countrylistsp(&id.id) {
 	    listhost.insert(
@@ -68,6 +71,7 @@ fn main() {
 	}
     }
     let duration = start.elapsed();
-    println!("Time elapsed in expensive_function() is: {:?}", duration);
-    println!("{:?}",listhost);
+    println!("Save to file hostlist.json");
+    let _ = serde_json::to_writer(f, &listhost);
+    println!("Done! Get time is: {:?}", duration); 
 }
