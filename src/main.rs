@@ -67,7 +67,7 @@ fn main() {
 	    listhost.insert(
 		&id.name,
 		hostname.hostname.to_owned());	
-	    println!("{:?} {:?}",&id.id,hostname.hostname);
+	    println!("{:?} {:?}",&id.name,&hostname.hostname);
 	}
     }
     let duration = start.elapsed();
