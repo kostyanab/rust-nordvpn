@@ -1,6 +1,6 @@
 use serde::Deserialize;
 use std::time::Instant;
-use std::collections::HashMap;
+use std::collections::BTreeMap;
 use std::fs::{File,OpenOptions};
 
 pub type CountryId = Vec<CountryIdElement>;
@@ -58,7 +58,7 @@ async fn countrylistsp(did: &i32) -> Vec<CountryListElement> {
 
 fn main() {
     let lsdat = countryname();
-    let mut listhost = HashMap::new();
+    let mut listhost = BTreeMap::new();
     let start = Instant::now();
     let f = File::create("hostlist.json").expect("Unable to create file");
     let _file = OpenOptions::new().write(true).truncate(true).open("hostlist.json");
