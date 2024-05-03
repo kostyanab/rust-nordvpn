@@ -18,7 +18,7 @@ jobs:
     condition: ALL_PREVIOUS_STEPS_WERE_SUCCESSFUL
   - !PublishArtifactStep
     name: Public
-    artifacts: target/release/x86_64-pc-windows-gnu/rust-nordvpn.exe target/release/armv7-unknown-linux-gnueabihf/rust-nordvpn target/releasepn/aarch64-unknown-linux-gnu/rust-nordvpn
+    artifacts: target/x86_64-pc-windows-gnu/release/rust-nordvpn.exe target/armv7-unknown-linux-gnueabihf/release/rust-nordvpn target/aarch64-unknown-linux-gnu/releasepn/rust-nordvpn
     condition: ALL_PREVIOUS_STEPS_WERE_SUCCESSFUL
   retryCondition: never
   maxRetries: 3
