@@ -18,8 +18,12 @@ jobs:
     condition: ALL_PREVIOUS_STEPS_WERE_SUCCESSFUL
   - !PublishArtifactStep
     name: Public
-    artifacts: output/rust-nordvpn.exe output/rust-nordvpm-armv7 output/rust-nordvpn-arm64 output/rust-nordvpn-amd64
+    artifacts: output/rust-nordvpn.exe output/rust-nordvpn-armv7 output/rust-nordvpn-arm64 output/rust-nordvpn-amd64
     condition: ALL_PREVIOUS_STEPS_WERE_SUCCESSFUL
+  triggers:
+  - !BranchUpdateTrigger
+    branches: master
+    projects: rust-nordvpn
   retryCondition: never
   maxRetries: 3
   retryDelay: 30
