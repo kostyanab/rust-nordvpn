@@ -20,7 +20,6 @@ pub type CountryEuroName = Vec<CountryEuroNameElement>;
 #[derive(Debug, Deserialize)]
 pub struct CountryEuroNameElement {
 	name: String,
-	code: String,
 }
 
 pub type CountryList = Vec<CountryListElement>;
@@ -80,21 +79,19 @@ fn main() {
 					listhost.insert(
 						&id.name,
 						hostname.hostname.to_owned());	
-		    			println!("{:?} {:?}",&id.name,&hostname.hostname);
 				}
 		}
 	}
 }
 	
-//    for id in &lsdat{
-//        for hostname in countrylistsp(&id.id) {
-//	    listhost.insert(
-//		&id.name,
-//		hostname.hostname.to_owned());	
-//	    println!("{:?} {:?}",&id.name,&hostname.hostname);
-//		println!("{:?}",&id.name);
-//	}
-//    }
+    for id in &lsdat{
+        for hostname in countrylistsp(&id.id) {
+	    listhost.insert(
+		&id.name,
+		hostname.hostname.to_owned());	
+	    println!("{:?} {:?}",&id.name,&hostname.hostname);
+	}
+    }
     let duration = start.elapsed();
     println!("Save to file hostlist.json");
     let _ = serde_json::to_writer(f, &listhost);
