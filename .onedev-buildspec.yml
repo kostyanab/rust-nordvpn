@@ -11,7 +11,7 @@ jobs:
   - !CommandStep
     name: Cross build bin
     runInContainer: true
-    image: https://dev.iot-hub.icu/rustcross-img/rustcross-img:latest
+    image: dev.iot-hub.icu/rustcross-img/rustcross-img:latest
     interpreter: !DefaultInterpreter
       commands: "cargo build --release --target x86_64-pc-windows-gnu \ncargo build --release --target armv7-unknown-linux-gnueabihf\ncargo build --release --target aarch64-unknown-linux-gnu\ncargo build --release\nmkdir -p output\ncp target/x86_64-pc-windows-gnu/release/rust-nordvpn.exe ./rust-nordvpn.exe\ncp target/armv7-unknown-linux-gnueabihf/release/rust-nordvpn ./rust-nordvpn-armv7\ncp target/aarch64-unknown-linux-gnu/release/rust-nordvpn ./rust-nordvpn-arm64\ncp target/release/rust-nordvpn ./rust-nordvpn-amd64\n"
     useTTY: true
